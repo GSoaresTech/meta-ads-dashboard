@@ -2,7 +2,7 @@
 
 - Status: Aceito
 - Data: 29/10/2026
-- Atualizado em: 30/10/2026, com o executor de testes do painel
+- Atualizado em: 30/10/2026, com o executor de testes do painel, e 17/12/2026, com o agendamento substituído pelo ADR-0022
 
 ## Contexto
 
@@ -58,7 +58,7 @@ O painel precisa de testes de unidade, como os da formatação pt-BR com a cober
 
 ## Decisão
 
-- **ETL**: Python no GitHub Actions, em workflows agendados. Conexão por `psycopg` ao pooler de sessão do Supabase.
+- **ETL**: Python no GitHub Actions, em workflows com disparo manual, sem agendamento desde o ADR-0022. Conexão por `psycopg` ao pooler de sessão do Supabase.
 - **Banco**: Supabase (Postgres). O schema é versionado por migrations do Supabase CLI e testado com pgTAP (`supabase test db`).
 - **Painel**: Next.js com TypeScript `strict`, gráficos com Recharts e acesso ao banco só no servidor.
 - **Hospedagem**: Vercel Hobby.
