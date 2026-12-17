@@ -20,7 +20,7 @@ Cada informação vive em um só lugar; os demais apontam para ela:
 
 Decidida no ADR-0001:
 - Banco: Supabase (Postgres). O schema muda só por migrations do Supabase CLI em `supabase/migrations/`.
-- ETL: Python, executado por workflows agendados do GitHub Actions. Conecta ao Postgres pelo pooler de sessão do Supabase (IPv4, porta 5432) com `psycopg`.
+- ETL: Python, executado por workflows do GitHub Actions com disparo manual, sem agendamento (ADR-0022). Conecta ao Postgres pelo pooler de sessão do Supabase (IPv4, porta 5432) com `psycopg`.
 - Painel: Next.js com TypeScript (modo `strict`), hospedado na Vercel (Hobby), com gráficos em Recharts. O banco é acessado só no servidor.
 - Fonte de dados: Meta Marketing API (Insights), lida por um System User da BM do operador. A versão da API fica numa única constante.
 - Testes: `pytest` na ETL, pgTAP com `supabase test db` no banco e Vitest com Testing Library no painel.

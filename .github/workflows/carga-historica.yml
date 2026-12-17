@@ -1,8 +1,8 @@
 # Carga inicial da ETL: o cadastro completo de cada conta que ainda não o tem
 # e o histórico de até 37 meses (RF-01, RF-07, RF-22; ADR-0017). Roda como job
 # da carga diária, depois da revisão, e por disparo manual, para carregar uma
-# conta nova ou retomar sem esperar a madrugada seguinte. O cadastro roda uma
-# vez por conta, antes das fatias, que dependem do fuso dele, e cada execução
+# conta nova ou retomar uma carga interrompida. O cadastro roda uma vez por
+# conta, antes das fatias, que dependem do fuso dele, e cada execução
 # continua da primeira fatia não concluída. Uma falha em qualquer empresa faz
 # o job terminar com código diferente de zero, o que dispara a notificação do
 # GitHub (RF-50). Os logs são públicos, e a carga só escreve os campos da lista

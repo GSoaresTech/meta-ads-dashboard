@@ -106,9 +106,8 @@ def executar_empresas[D](
 
 def calcular_codigo_saida(status: Iterable[StatusExecucao]) -> int:
     """Só a falha notifica (RF-50). A ignorada é outro status no RF-19: a
-    próxima execução agendada recarrega os dias dela, e uma carga que segura
-    o lock por mais da espera máxima aparece como parada na área do operador
-    (RNF-13)."""
+    próxima execução recarrega os dias dela, e uma carga que segura o lock por
+    mais da espera máxima aparece como parada na área do operador (RNF-13)."""
     if StatusExecucao.FALHA in status:
         return CODIGO_SAIDA_FALHA
     return CODIGO_SAIDA_SUCESSO

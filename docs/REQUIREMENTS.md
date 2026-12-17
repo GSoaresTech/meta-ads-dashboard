@@ -31,7 +31,8 @@ O sistema é genérico e multiempresa. Ele nasce sem cliente, e cada empresa ent
 | Dados pessoais e leads individuais de formulários | LGPD; o produto trabalha só com agregados (RNF-24) | Não previsto |
 | Outras fontes (Google Ads, GA4, CRM) | Decisão de produto: foco em Meta Ads | Novo épico, por decisão de negócio |
 | Criar, editar ou pausar campanhas | O painel é somente leitura (`ads_read`) | Não previsto |
-| Dados com defasagem menor que 1 hora | A atualização é horária (ADR-0005) | Não previsto |
+| Atualização automática dos dados | Decisão de produto: o projeto foi descontinuado, e as cargas não têm mais agendamento. O RF-05, o RF-06 e o RF-22 valem só para o disparo manual, e o RNF-08 e o RNF-13 ficam suspensos (ADR-0022) | Retomada do projeto |
+| Dados com defasagem menor que 1 hora | A carga mais frequente é a horária (ADR-0017) | Não previsto |
 
 ---
 

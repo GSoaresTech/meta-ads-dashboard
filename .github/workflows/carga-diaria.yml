@@ -6,14 +6,8 @@
 name: Carga diária
 
 on:
-  schedule:
-    # 03:43 em Brasília: o cron do GitHub usa UTC, e o horário de Brasília é
-    # UTC−3 o ano inteiro, sem horário de verão. De madrugada, porque ontem
-    # já fechou nas contas do Brasil, e em minuto quebrado, longe do pico do
-    # início da hora (R-08).
-    - cron: "43 6 * * *"
-  # Para refazer a revisão depois de uma falha, sem esperar a madrugada
-  # seguinte. A carga inicial também tem disparo próprio.
+  # Só disparo manual: o agendamento foi encerrado pelo ADR-0022. A carga
+  # inicial também tem disparo próprio.
   workflow_dispatch:
 
 permissions:
