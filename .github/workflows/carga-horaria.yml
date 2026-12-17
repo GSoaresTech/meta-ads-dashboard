@@ -6,18 +6,14 @@
 name: Carga horária
 
 on:
-  schedule:
-    # Em minuto quebrado, longe do pico do início da hora, em que o GitHub
-    # mais atrasa ou descarta execuções agendadas (R-08).
-    - cron: "17 * * * *"
-  # Para atualizar hoje sem esperar a hora seguinte, como depois de uma falha.
+  # Só disparo manual: o agendamento foi encerrado pelo ADR-0022.
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# Uma execução que passa da hora espera a anterior, em vez de ler os mesmos
-# dias ao mesmo tempo; o GitHub guarda só a última pendente. O lock por
+# Um disparo espera a execução em andamento, em vez de ler os mesmos dias ao
+# mesmo tempo; o GitHub guarda só a última pendente. O lock por
 # empresa (RF-19) segue valendo contra a carga diária e a histórica.
 concurrency:
   group: carga-horaria
@@ -30,9 +26,8 @@ jobs:
     # A extração leva poucos minutos (RNF-07), mas a espera pelo lock da
     # carga diária ou da histórica chega a 15 min (RF-19), e um job
     # assíncrono da Meta pode demorar mais. Sem limite, uma execução travada
-    # seguraria a fila por até 6 h; com ele, a seguinte começa antes de a
-    # defasagem passar de 2 h (RNF-08). O registro da execução cancelada fica
-    # em_andamento, e a área do operador o mostra como carga parada (RNF-13).
+    # seguraria a fila por até 6 h. O registro da execução cancelada fica
+    # em_andamento.
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
