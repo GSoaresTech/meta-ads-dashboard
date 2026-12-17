@@ -2,7 +2,7 @@
 
 - Status: Aceito
 - Data: 11/11/2026
-- Atualizado em: 12/11/2026, com a medição da horária
+- Atualizado em: 12/11/2026, com a medição da horária, e 17/12/2026, com o agendamento substituído pelo ADR-0022
 - Substitui: a cadência do ADR-0005 e a extração diária do alcance do ADR-0006
 
 ## Contexto
@@ -47,7 +47,7 @@ Pontos decididos neste ADR:
 
 ## Decisão
 
-**Cadência**, que substitui a do ADR-0005:
+**Cadência**, que substitui a do ADR-0005. O agendamento da horária e da diária foi encerrado pelo ADR-0022, e o que cada carga faz continua valendo:
 - **Horária**, em minuto quebrado (ex.: `17 * * * *`) para fugir do pico do início da hora (R-08): hoje e ontem de cada conta, com métricas e ações no nível de anúncio e quebras por campanha. Relê pelo ID as campanhas, os conjuntos, os anúncios e os criativos com entrega nesses dois dias, para que nomes, status e metas de otimização fiquem atualizados sem o cadastro completo.
 - **Revisão diária leve**, de madrugada, em `43 6 * * *`, 03:43 em Brasília, porque o cron do GitHub usa UTC. Executa:
   - os insights diários por anúncio com as ações (RF-02) e as quebras (RF-03) dos **28 dias** anteriores (RF-05; R-17);
